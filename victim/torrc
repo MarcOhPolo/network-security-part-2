@@ -1,0 +1,3 @@
+SocksPort 9050
+DataDirectory /home/tbuser/tor-data
+Log notice stdout
