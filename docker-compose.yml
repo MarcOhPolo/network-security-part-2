@@ -1,0 +1,13 @@
+services:
+  victim:
+    build: ./victim
+    cap_add: [NET_RAW, NET_ADMIN]
+    shm_size: "2gb"            # Firefox needs this :C 
+    volumes:
+      - ./victim/torrc:/etc/tor/torrc:ro
+      - ./traces:/work/traces
+      - tor-data:/home/tbuser/tor-data   
+    command: sleep infinity
+
+volumes:
+  tor-data:
