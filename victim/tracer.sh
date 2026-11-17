@@ -80,6 +80,7 @@ traceWebsite(){
     python3 search.py "$1" "$TBBPath"
     kill -HUP "$PID"
     count=$(($count + 1))
+    sleep 1
 
   done
 

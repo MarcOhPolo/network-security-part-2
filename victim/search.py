@@ -1,7 +1,7 @@
 import sys
-import time
 from tbselenium.tbdriver import TorBrowserDriver
 from selenium.webdriver.firefox.options import Options
+from selenium.webdriver.support.ui import WebDriverWait
 
 TBB_PATH = "UNDEF"
 
@@ -26,7 +26,10 @@ def perform_search(search_url):
     with TorBrowserDriver(TBB_PATH, pref_dict=CACHE_DISABLED_PREFS, options=options) as driver:
         print(f"[*] Navigating to: {search_url}")
         driver.load_url(search_url)
-        time.sleep(5)
+        WebDriverWait(driver, 90).until(
+            lambda d: d.execute_script(
+                "return document.readyState") == "complete"
+        )
         print("[*] Search complete.")
 
 
