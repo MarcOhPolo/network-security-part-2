@@ -75,7 +75,7 @@ traceWebsite(){
     echo "Iteration" "$count" "of" "$Iterations"
     local tcpPackets="$output/$url/$(date +%s).pcap"
     echo "Fingerprinting" "$url"
-    tcpdump -i lo port 9050 -Z root -w "$tcpPackets" &
+    tcpdump -i lo "port 9050 and (tcp[tcpflags] & tcp-push != 0)" -Z root -w "$tcpPackets" &
     local PID=$!
     python3 search.py "$1" "$TBBPath"
     kill -HUP "$PID"
