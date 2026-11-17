@@ -1,0 +1,15 @@
+Baixar Kali Linux VM do OsBoxes
+Atualizar o OS e os packages
+Instalar docker-cli
+https://github.com/webfp/tor-browser-selenium
+download geckodriver
+https://github.com/mozilla/geckodriver/releases/
+download the tor browser
+sudo apt install tor
+sudo systemctl enable tor
+sudo systemctl start tor
+install pip "selenium==4.9.1" tbselenium 
+
+
+
+depois ./tracer.sh -t [Path to Tor brwser dir] -g [path to geckodriver] -n [Numero de iteraçoes, opcional o default é 1] [links]
