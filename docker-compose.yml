@@ -5,9 +5,10 @@ services:
     shm_size: "2gb"            # Firefox needs this :C 
     volumes:
       - ./victim/torrc:/etc/tor/torrc:ro
+      - ./scripts:/work/scripts:ro 
       - ./traces:/work/traces
       - tor-data:/home/tbuser/tor-data   
-    command: sleep infinity
+    entrypoint: ["sleep", "infinity"]
 
 volumes:
   tor-data:
