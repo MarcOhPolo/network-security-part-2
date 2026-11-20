@@ -10,7 +10,7 @@ showHelp() {
   # CHANGED: help text lists the new options
   cat <<'EOF'
 Usage: ./tracer.sh -o OUTDIR [-n VISITS] [-t TBB_DIR] [-g GECKODRIVER] [-e VENV]
-                   [-s SESSION] [-w SETTLE_SECONDS] [-i IFACE] [-O] URL [URL ...]
+                   [-s SESSION] [-w SETTLE_SECONDS] [-i IFACE] URL [URL ...]
   -o  output folder = one session; pcaps and visits.jsonl are written here (required)
   -n  visits per URL to collect in this run, appended to what exists (default 1)
   -t  Tor Browser folder (default: $TBB_PATH)
@@ -19,7 +19,6 @@ Usage: ./tracer.sh -o OUTDIR [-n VISITS] [-t TBB_DIR] [-g GECKODRIVER] [-e VENV]
   -s  session name for the log (default: name of OUTDIR)
   -w  settle time after page load in seconds (default 10)
   -i  capture interface (default eth0; never lo)
-  -O  allow .onion URLs (only for an onion service you run yourself)
 EOF
 }
 
@@ -31,10 +30,9 @@ Iterations=1
 Session=""        # CHANGED: new options below
 Settle=10
 Iface=eth0
-AllowOnion=false
 MaxAttempts=3
 
-while getopts "ht:g:n:o:e:s:w:i:O" opt; do   # CHANGED: added s w i O
+while getopts "ht:g:n:o:e:s:w:i:" opt; do   # CHANGED: added s w i
   case "$opt" in
     h|\?)
       showHelp
@@ -59,7 +57,6 @@ while getopts "ht:g:n:o:e:s:w:i:O" opt; do   # CHANGED: added s w i O
     s) Session="$OPTARG" ;;
     w) Settle="$OPTARG" ;;
     i) Iface="$OPTARG" ;;
-    O) AllowOnion=true ;;
   esac
 done
 
@@ -110,14 +107,6 @@ if [ -f /tmp/tor.log ] && ! grep -q "Bootstrapped 100%" /tmp/tor.log; then
   fail "tor has not finished bootstrapping (see /tmp/tor.log)"
 fi
 
-# CHANGED: third-party onion services are out of scope for the assignment
-if [ "$AllowOnion" = false ]; then
-  for u in "$@"; do
-    if [[ "$u" == *.onion* ]]; then
-      fail "refusing $u: .onion URLs are not allowed (third-party onion services are out of scope). Use -O only for your own service."
-    fi
-  done
-fi
 
 # CHANGED: the old cleanUrl cut everything after the first dot, so every en.wikipedia.org/... page
 # (or every page of one onion address) got the same label. Keep the whole URL instead.
