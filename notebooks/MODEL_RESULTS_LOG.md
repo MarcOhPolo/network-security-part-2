@@ -46,3 +46,21 @@ the results do not isolate the effect of class count.
   log-scaled payload. Its results can vary with initialization and training.
 - When adding data, record the collection, visits, site count, split, model
   settings, and test accuracy here. Keep the protocol fixed where possible.
+
+## noise comparison
+
+The matched noisy set has 3,802 visits across the same 30 sites. The archive's
+unmatched `gnu_org` site was excluded. Results use a stratified 40% visit-level
+test split (`random_state=42`); clean-trained models use the existing combined
+clean benchmark.
+
+| Model | Clean test | Clean-trained, noisy test | Noisy-trained, noisy test |
+|---|---:|---:|---:|
+| k-NN | 0.678 | 0.037 | 0.249 |
+| SVM | 0.789 | 0.044 | 0.295 |
+| Random Forest | 0.900 | 0.034 | 0.277 |
+| CNN | 0.742 | 0.039 | 0.224 |
+
+Clean-trained performance on noisy visits is near the 1/30 chance level,
+showing a substantial distribution shift. Training on noisy visits improves
+results, but accuracy remains much lower than on clean test visits.
