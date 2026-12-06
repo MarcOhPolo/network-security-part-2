@@ -27,3 +27,18 @@ To convert packets to table:
 docker compose exec victim python3 /work/scripts/convert.py --traces-dir traces/ --session <session_name>
 ```
 - Session name by default is the name of your output directory `-o`
+
+To use the Notebooks:
+```
+python -m venv .venv
+```
+Activate the environment and install the dependencies
+```
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install numpy pandas scikit-learn matplotlib torch ipykernel jupyterlab
+```
+Finally, launch Jupyter Lab
+```
+jupyter lab
+```
